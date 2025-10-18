@@ -1,12 +1,16 @@
 package dev.spiderocta.io.entity;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
+import jakarta.persistence.OneToMany;
 
 @Entity(name = "users")
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
@@ -36,6 +40,9 @@ public class UserEntity implements Serializable {
 
 	@Column(nullable = false)
 	private Boolean emailVerificationStatus = false;
+
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+	private List<InvoiceEntity> invoices = new ArrayList<>();
 
 	public Long getId() {
 		return id;
@@ -100,4 +107,13 @@ public class UserEntity implements Serializable {
 	public void setEmailVerificationStatus(Boolean emailVerificationStatus) {
 		this.emailVerificationStatus = emailVerificationStatus;
 	}
+
+	public List<InvoiceEntity> getInvoices() {
+		return invoices;
+	}
+
+	public void setInvoices(List<InvoiceEntity> invoices) {
+		this.invoices = invoices;
+	}
+
 }
